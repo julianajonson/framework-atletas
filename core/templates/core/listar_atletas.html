@@ -1,0 +1,14 @@
+<h1>Página de Atletas</h1>
+<h2>Lista de Atletas</h2>
+
+{% for atleta in atletas %}
+    <p>
+        <a href="{% url 'detalhe_atleta' atleta.id %}">
+            {{ atleta.nome }}
+        </a>
+        - {{ atleta.modalidade }}
+    </p>
+{% empty %}
+    <p>Nenhum atleta cadastrado.</p>
+{% endfor %}
+

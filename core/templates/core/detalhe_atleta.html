@@ -1,0 +1,20 @@
+<h1>{{ atleta.nome }}</h1>
+
+<p>Modalidade: {{ atleta.modalidade }}</p>
+<p>Objetivo: {{ atleta.objetivo }}</p>
+
+<hr>
+
+<h2>Treinos</h2>
+
+{% for treino in treinos %}
+    <p>{{ treino.titulo }} - 
+        {% if treino.concluido %}
+            ✔ Concluído
+        {% else %}
+            ❌ Pendente
+        {% endif %}
+    </p>
+{% empty %}
+    <p>Nenhum treino cadastrado.</p>
+{% endfor %}
