@@ -1,14 +1,109 @@
-<h1>Página de Atletas</h1>
-<h2>Lista de Atletas</h2>
+{% extends 'core/home.html' %}
 
-{% for atleta in atletas %}
-    <p>
-        <a href="{% url 'detalhe_atleta' atleta.id %}">
-            {{ atleta.nome }}
-        </a>
-        - {{ atleta.modalidade }}
-    </p>
-{% empty %}
-    <p>Nenhum atleta cadastrado.</p>
-{% endfor %}
+{% block titulo %}Lista de Atletas{% endblock %}
 
+{% block conteudo %}
+<!-- Breadcrumb -->
+<div class="flex items-center gap-2 text-sm text-gray-400 mb-6">
+    <a href="{% url 'home' %}" class="hover:text-gray-600 transition-colors">Início</a>
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+    <span class="text-gray-600 font-medium">Atletas</span>
+</div>
+
+<div class="flex justify-between items-center mb-5">
+    <div>
+        <h2 class="text-xl font-bold text-gray-900">Lista de Atletas</h2>
+        <p class="text-sm text-gray-400 mt-0.5">{{ atletas.count }} atleta{{ atletas.count|pluralize:"s" }} cadastrado{{ atletas.count|pluralize:"s" }}</p>
+    </div>
+    <a href="{% url 'cadastrar_atleta' %}" class="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-sm shadow-blue-500/20 hover:shadow-md hover:shadow-blue-500/30 transition-all duration-300">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        Novo Atleta
+    </a>
+</div>
+
+<!-- Tabela -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50/80 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    <th class="py-3.5 px-6">Atleta</th>
+                    <th class="py-3.5 px-4">Físico</th>
+                    <th class="py-3.5 px-4">Modalidade / Objetivo</th>
+                    <th class="py-3.5 px-4">Preparador</th>
+                    <th class="py-3.5 px-4 text-center">Treinos</th>
+                    <th class="py-3.5 px-6 text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50 text-sm text-gray-600">
+                {% for atleta in atletas %}
+                <tr class="hover:bg-blue-50/30 transition-colors duration-200">
+                    <!-- Nome do Atleta -->
+                    <td class="py-4 px-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0 shadow-sm">
+                                {{ atleta.nome|first }}
+                            </div>
+                            <div>
+                                <a href="{% url 'detalhe_atleta' atleta.id %}" class="font-semibold text-gray-900 hover:text-blue-600 block transition-colors duration-200">
+                                    {{ atleta.nome }}
+                                </a>
+                                <span class="text-xs text-gray-400">{{ atleta.idade }} anos</span>
+                            </div>
+                        </div>
+                    </td>
+                    <!-- Dados Físicos -->
+                    <td class="py-4 px-4 text-xs space-y-0.5">
+                        <div class="text-gray-700 font-medium">⚖️ {{ atleta.peso }} <span class="text-gray-400 font-normal">kg</span></div>
+                        <div class="text-gray-500">📏 {{ atleta.altura }} <span class="text-gray-400">m</span></div>
+                    </td>
+                    <!-- Modalidade -->
+                    <td class="py-4 px-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 border border-blue-100">
+                            {{ atleta.modalidade }}
+                        </span>
+                        <p class="text-xs text-gray-400 mt-1 max-w-[200px] truncate" title="{{ atleta.objetivo }}">
+                            {{ atleta.objetivo }}
+                        </p>
+                    </td>
+                    <!-- Preparador -->
+                    <td class="py-4 px-4 font-medium text-gray-800">
+                        {{ atleta.preparador.nome }}
+                    </td>
+                    <!-- Qtd Treinos -->
+                    <td class="py-4 px-4 text-center">
+                        <span class="inline-flex items-center justify-center w-8 h-8 text-xs font-bold leading-none text-blue-700 bg-blue-50 rounded-full border border-blue-100">
+                            {{ atleta.treinos.count }}
+                        </span>
+                    </td>
+                    <!-- Ações -->
+                    <td class="py-4 px-6 text-center">
+                        <div class="inline-flex rounded-lg shadow-sm text-xs">
+                            <a href="{% url 'detalhe_atleta' atleta.id %}" class="px-3 py-1.5 border border-gray-200 rounded-l-lg bg-white font-medium text-blue-600 hover:bg-blue-50 transition-colors duration-200">
+                                Ver
+                            </a>
+                            <a href="#" class="px-3 py-1.5 border-t border-b border-gray-200 bg-white font-medium text-gray-600 hover:bg-gray-50 transition-colors duration-200">
+                                Editar
+                            </a>
+                            <a href="#" class="px-3 py-1.5 border border-gray-200 rounded-r-lg bg-white font-medium text-red-600 hover:bg-red-50 transition-colors duration-200">
+                                Excluir
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-16 text-center">
+                        <div class="w-16 h-16 mx-auto bg-gray-50 rounded-full flex items-center justify-center text-3xl mb-4">
+                            🏃
+                        </div>
+                        <p class="text-sm text-gray-400 font-medium">Nenhum atleta cadastrado até o momento.</p>
+                        <p class="text-xs text-gray-300 mt-1">Clique em "Novo Atleta" para começar.</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,3 +1,104 @@
-<h1>Projeto de Acompanhamento de Atletas</h1>
-<p>Funcionando </p>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Acompanhamento de Atletas{% endblock %} | SisAtleta</title>
+    <meta name="description" content="Sistema de acompanhamento e controle de treinos de atletas">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen font-sans antialiased">
 
+    <!-- Barra de Navegação -->
+    <nav class="bg-gray-900 text-white shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center">
+            <a href="{% url 'home' %}" class="text-xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent hover:from-blue-300 hover:to-cyan-300 transition-all duration-300">
+                💪 SisAtleta
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="{% url 'home' %}" class="text-gray-300 hover:text-white text-sm font-medium transition-colors duration-200">
+                    Início
+                </a>
+                <a href="{% url 'listar_atletas' %}" class="text-gray-300 hover:text-white text-sm font-medium transition-colors duration-200">
+                    Atletas
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-6xl w-full mx-auto px-4 my-6 flex-grow">
+        {% block conteudo %}
+        <!-- Conteúdo padrão da Home -->
+        <div class="p-8 bg-white rounded-xl shadow-sm border border-gray-100 mb-6">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">Projeto de Acompanhamento de Atletas</h1>
+            <p class="text-sm text-green-600 font-medium flex items-center">
+                <span class="relative flex h-2.5 w-2.5 mr-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500"></span>
+                </span>
+                Sistema online e funcionando
+            </p>
+        </div>
+
+        <!-- Cards de acesso rápido -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <a href="{% url 'listar_atletas' %}" class="group p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md hover:border-blue-200 transition-all duration-300">
+                <div class="flex items-center gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-2xl group-hover:bg-blue-100 transition-colors duration-300">
+                        🏃
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors duration-200">Atletas</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">Gerenciar atletas cadastrados</p>
+                    </div>
+                </div>
+            </a>
+            <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 opacity-60">
+                <div class="flex items-center gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-purple-50 rounded-lg flex items-center justify-center text-2xl">
+                        📊
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">Relatórios</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">Em breve</p>
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 opacity-60">
+                <div class="flex items-center gap-4">
+                    <div class="flex-shrink-0 w-12 h-12 bg-amber-50 rounded-lg flex items-center justify-center text-2xl">
+                        ⚙️
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">Configurações</h3>
+                        <p class="text-xs text-gray-400 mt-0.5">Em breve</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-900 text-gray-500 text-center py-5 border-t border-gray-800 text-xs mt-auto">
+        <p>&copy; 2026 SisAtleta — Controle de Treinos de Atletas</p>
+    </footer>
+
+</body>
+</html>
